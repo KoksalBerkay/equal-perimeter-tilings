@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the preprint.
+type: software
+title: 'Equal-perimeter rectangle tilings: counts and aspect ratios'
+authors:
+- family-names: Denktaş
+  given-names: Köksal Berkay
+  orcid: https://orcid.org/0009-0008-9261-1007
+version: 1.0.0
+license: CC-BY-4.0
+keywords:
+- rectangulation
+- equal perimeter
+- distinct areas
+- aspect ratio
+- geometric dissection
+repository-code: https://github.com/KoksalBerkay/equal-perimeter-tilings
+preferred-citation:
+  type: unpublished
+  title: 'Equal-perimeter rectangle tilings: counts and aspect ratios'
+  authors:
+  - family-names: Denktaş
+    given-names: Köksal Berkay
+    orcid: https://orcid.org/0009-0008-9261-1007
+  year: 2026
+  doi: 10.5281/zenodo.25424159

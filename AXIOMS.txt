@@ -1,0 +1,18 @@
+'EqualPerimeter.extreme_column_widths' depends on axioms: [propext, Quot.sound]
+'EqualPerimeter.small_grid_dimension' depends on axioms: [propext, Quot.sound]
+'EqualPerimeter.closure_coordinates' depends on axioms: [propext, Quot.sound]
+'EqualPerimeter.tiles_7' does not depend on any axioms
+'EqualPerimeter.tiles_8' does not depend on any axioms
+'EqualPerimeter.tiles_9' does not depend on any axioms
+'EqualPerimeter.tiles_10' does not depend on any axioms
+'EqualPerimeter.tiles_11' does not depend on any axioms
+'EqualPerimeter.tiles_12' does not depend on any axioms
+'EqualPerimeter.tiles_13' does not depend on any axioms
+'EqualPerimeter.tiles_14' does not depend on any axioms
+'EqualPerimeter.tiles_15' does not depend on any axioms
+'EqualPerimeter.tiles_16' does not depend on any axioms
+'EqualPerimeter.tiles_17' does not depend on any axioms
+'EqualPerimeter.tiles_18' does not depend on any axioms
+'EqualPerimeter.tiles_19' does not depend on any axioms
+'EqualPerimeter.tiles_20' does not depend on any axioms
+'EqualPerimeter.tiles_21' does not depend on any axioms

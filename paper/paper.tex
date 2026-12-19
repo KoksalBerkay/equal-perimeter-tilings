@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,float,hyperref}
+\hypersetup{hidelinks,pdftitle={Equal-perimeter rectangle tilings: counts and aspect ratios},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\addtolength{\textheight}{0.42in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Equal-perimeter rectangle tilings]{Equal-perimeter rectangle tilings:\\ counts and aspect ratios}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{52C20, 05B45}
+\keywords{Rectangulation, equal perimeter, distinct areas, aspect ratio}
+\begin{document}
+\begin{abstract}
+I determine which piece counts and which outer aspect ratios are attainable when a rectangle is tiled by equal-perimeter rectangles with pairwise distinct areas. The nontrivial piece counts are exactly the integers at least seven. Every positive outer aspect ratio is attained, and rational outer side lengths permit rational tile coordinates. A strip construction with an asymmetric closing step gives all large counts and aspect ratios. A short rank-grid argument excludes counts two through six; six explicit affine layouts give a finite rational certificate for the remaining bounded range of aspect ratios.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In a preprint first posted in 2013, Nandakumar gave a seven-piece equal-perimeter tiling with distinct areas, conjectured that seven is the minimum, and raised the question of arbitrarily many pieces~\cite[\S3]{N13}. In 2023 he asked which outer rectangles can be so tiled~\cite{N23}. The square subproblem, previously posed by Resta~\cite{Resta}, was answered by Jandhyala in 2026. His enumeration establishes a minimum of nine tiles for the square and gives five layouts at that size up to symmetry and scaling, including one for an $84$ by $84$ square~\cite{J}. I use that layout as one starting template.
+
+\begin{theorem}\label{main}
+A nontrivial finite tiling of a rectangle by equal-perimeter rectangles of pairwise distinct areas exists with $N$ tiles if and only if $N\ge7$. For every such $N$ there is an example with integer side lengths. Furthermore, every rectangle admits a nontrivial tiling of this kind. If the outer side lengths are rational, the tile coordinates may all be taken rational.
+\end{theorem}
+
+The first assertion fixes the number of pieces and allows the outer rectangle to vary. The second fixes the outer rectangle and allows the number of pieces to vary. For equal perimeter, distinct areas are equivalent to noncongruence, including congruence by a quarter-turn. I normalize the common semiperimeter to $1$, so a tile of width $w$ has height $1-w$. Two tiles coincide in shape exactly when $w_i=w_j$ or $w_i+w_j=1$, since $w_i(1-w_i)=w_j(1-w_j)$ factors into those two conditions.
+
+The lower bound uses the grid of tile sides. For the constructions, I extend a strip by two pieces at a time and close it with four pieces. Varying its height yields overlapping intervals of outer aspect ratios.
+
+All tiles have the same side directions as the outer rectangle. Indeed, the graph of tiles adjacent along positive-length boundary segments is connected because a generic polygonal path between interior points crosses tile boundaries transversely and avoids the finitely many junctions. Tiles sharing such a segment have the same pair of side directions. Some tile shares a segment with the exterior, fixing those directions throughout the tiling.
+
+\section{Why fewer than seven tiles are impossible}
+Suppose there were a counterexample and take one of minimum nontrivial size $N\le6$. It cannot have a full horizontal or vertical cut made of tile edges. Either side containing at least two tiles would itself be a smaller nontrivial tiling. A cut with only one tile on each side makes them congruent because they span the same length along the cut. In particular no tile spans the full width or height.
+
+I use the maximal-segment count from Jandhyala's square-dissection argument~\cite[Lemma 1]{J}, which also applies to a rectangular boundary. Let $V$ and $H_0$ count maximal vertical and horizontal interior boundary segments (including endpoints on the exterior), and let $C$ count interior four-way crossings. Let $T$ count T-junctions, including junctions at the exterior. Each T-junction terminates exactly one maximal segment and each maximal segment has two endpoints; crossings terminate none. Thus $T=2(V+H_0)$. Counting tile corners at the four outer corners, at T-junctions, and at crossings gives $4N=4+2T+4C$. There are no other corner types: at an interior junction any reflex sector occupied by a single tile would contradict its rectangular shape.
+
+Compress the distinct vertical and horizontal side coordinates to ranks, yielding $w$ columns and $h$ rows. Every internal vertical coordinate supports a maximal vertical segment; likewise for horizontal coordinates. It follows that
+\[
+ w+h\le V+H_0+2\le N+1.
+\]
+There must be at least three columns and three rows. One column would force a tile spanning the width. With two columns, either some tile spans both or the sole internal vertical line is a full cut. The analogous argument rules out one or two rows. Since $w+h\le7$, after rotation one may assume $w=3$, and $N=5$ or $6$. There are only five proper positive spans of columns:
+\[
+ [0,1],\quad[1,2],\quad[2,3],\quad[0,2],\quad[1,3].
+\]
+Equal spans force equal widths and hence congruent tiles. This excludes $N=6$. For $N=5$, there must be exactly one tile of each type, named $A,B,C',D,E$ in the order displayed. Write $a,b,c$ for the physical widths of the three columns. A vertical line through the first column meets only $A,D$; one through the last meets only $C',E$. Their total heights both equal the outer height. Equal semiperimeter therefore gives $a+(a+b)=c+(b+c)$, hence $a=c$. Now $A$ and $C'$ are congruent, a contradiction.
+
+\section{The strip construction}\label{sec:strip}
+An event is a vertical line through the strip at which exactly one tile already placed continues to the right. Let $H$ be the outer height, $c$ the height of that surviving flank, and $r$ its residual width. I describe a bottom survivor; for a top survivor reflect the next step about the horizontal centerline. Start with a bottom tile of height $c_0$ and a top tile of height $H-c_0$, each beginning at $x=0$. The first event is at $x=1-H+c_0$, with $r_0=H-2c_0$.
+
+At an ordinary event at $x$, place a middle tile of size $r$ by $1-r$ immediately above the survivor, and above it a new flank of height $c'=H-1-c+r$ and width $1-c'$. The survivor and the middle tile end together at $x+r$. The new flank is now the top survivor, with residual $r'=1-c'-r$. Thus the update is
+\begin{equation}\label{step}
+ c'=H-1-c+r,\qquad r'=2-H+c-2r.
+\end{equation}
+
+After $k$ ordinary steps, use a different closing step at the next event. Put $u=1-H+c$ and fill the vacant height $H-c$ with a tile of width $u$. At $x+u$ put a middle tile of width $r-u$ against the surviving tile. Its height is $1-r+u$, leaving height $K=(H-c)-(1-r+u)=r-2u$ for the new flank. At $x+r$ complete the remaining height $H-K$ with a final tile of width $F=1-H+K$. The last two tiles end together if and only if
+\begin{equation}\label{cap}
+ x+u+1-K=x+r+F,\qquad\text{equivalently}\qquad 5-4H+5c-3r=0.
+\end{equation}
+All four new tiles have semiperimeter $1$. For positive dimensions and residuals, every open vertical slice between successive tile edges is filled from bottom to top, with adjoining tiles meeting at their horizontal edges. The layout starts with two tiles, adds two per ordinary step, and ends with four, for a total of $2k+6$. The closing edge has coordinate $x+r_k+F$, so the outer width is
+\begin{equation}\label{width}
+ W=c_0-2c_k+\sum_{i=0}^{k-1}r_i+2r_k .
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\setlength{\unitlength}{0.23pt}
+\begin{picture}(620,474)
+\put(0,0){\framebox(245,150){}}
+\put(0,150){\framebox(71,324){}}
+\put(71,150){\framebox(174,221){}}
+\put(71,371){\framebox(292,103){}}
+\put(245,94){\framebox(118,277){}}
+\put(245,0){\framebox(301,94){}}
+\put(363,94){\framebox(15,380){}}
+\put(378,94){\framebox(168,227){}}
+\put(378,321){\framebox(242,153){}}
+\put(546,0){\framebox(74,321){}}
+\end{picture}
+\caption{A $620$ by $474$ rectangle with ten tiles, each of semiperimeter $395$. The two ordinary steps start at $x=71$ and $x=245$. The closing step starts at $x=363$ with the thin tile of width $15$.}
+\end{figure}
+
+\section{Controlling the pieces in long strips}\label{sec:long}
+For long strips I first solve the recurrence with its two boundary conditions, then use the solution to keep the shorter sides of different tiles distinct. Put
+\[\begin{gathered}c_*=(2H-1)/5,\qquad r_*=(3-H)/5,\\ \alpha=(\sqrt5-1)/2,\qquad\beta=-1-\alpha,\qquad\lambda=\alpha-1.\end{gathered}\]
+The two eigenvalues of the linear part in~\eqref{step} are $\lambda$ and $\lambda^{-1}$. The solution satisfying the left and right boundary conditions is
+\begin{align*}
+ c_i&=c_*+a\lambda^i+b\lambda^{k-i},\\
+ r_i&=r_*+\alpha a\lambda^i+\beta b\lambda^{k-i}.
+\end{align*}
+In particular $a,b$ solve
+\[
+ (2+\alpha)a+(2+\beta)bt=c_*,
+ \qquad
+ (5-3\alpha)at+(5-3\beta)b=-(11-7H)/5,
+ \quad t=\lambda^k.
+\]
+The determinant is positive for $k\ge2$ (the off-diagonal product is at most $(2+\beta)(5-3\alpha)|\lambda|^4<1$, whereas the diagonal product exceeds $25$). Solving~\eqref{step} directly for $c_0$ shows that, for fixed $k$, all lengths are affine in $H$ with rational coefficients.
+
+For $k\ge8$, the coefficient estimates below suffice. Decimals in intervals denote rationals; the endpoints of the intervals are rounded outwards.
+\[
+\begin{array}{c|cc}
+ H & a & -b\\ \hline
+ 1.19 & (.1052,.1056)&(.0540,.0544)\\
+ 1.24 & (.1129,.1133)&(.0469,.0473)\\
+ .8   & (.0458,.0459)&(.1095,.1097)
+\end{array}
+\]
+Indeed $\alpha\in(.618,.619)$, $|\lambda|\in(.381,.383)$, and $|t|<.00047$. The diagonal entries of the displayed system lie in $(2.618,2.619)$ and $(9.854,9.857)$, the off-diagonals have absolute values below $.00018$ and $.00148$. Cramer's rule first gives $|a|<.12$, $|b|<.06$ in the first two rows and $|a|<.05$, $|b|<.12$ in the third. Substitution back into the two equations gives the table.
+
+The families $c_i$ and $r_i$ are each internally distinct: for $i<j$, equality would force $a/b=\lambda^{k-i-j}$ or $\alpha a/(\beta b)=\lambda^{k-i-j}$, respectively. On $H\in[1.19,1.24]$ these two ratios are negative with absolute value in $(1.9,2.5)$, and positive in $(.73,.93)$, respectively. For $H=.8$ their ranges are negative with absolute value in $(.417,.420)$ and positive in $(.15,.17)$. Each interval avoids the appropriate signed powers of $\lambda$.
+
+Here are the cross-family comparisons, including the end tiles. Define $I=1-H+c_0$, $J=r_k-u$, retaining $K,F,u$ for the cap. At both ends of $[1.19,1.24]$, the shorter sides in increasing group order are:
+\[
+\begin{array}{c|cc}
+ & H=1.19 & H=1.24\\ \hline
+u & (.0315,.0321)&(.0086,.0092)\\
+I & (.1911,.1917)&(.1688,.1694)\\
+F & (.1952,.1971)&(.1695,.1714)\\
+c_k & (.2215,.2221)&(.2486,.2492)\\
+c_i,\ 1\le i<k & (.2343,.2992)&(.2515,.3167)\\
+r_i,\ 1\le i<k & (.3268,.3764)&(.3211,.3648)\\
+c_0 & (.3811,.3817)&(.4088,.4094)\\
+K & (.3852,.3871)&(.4095,.4114)\\
+J & (.4172,.4186)&(.4186,.4200)\\
+r_0 & (.4267,.4277)&(.4213,.4223)
+\end{array}
+\]
+The last ordinary step creates the flank of height $c_k$. To check the interval arithmetic for intermediate indices, split at $i=k/2$: at least one exponent is $\ge4$, with absolute power below $.022$. For $c_i$ with $1\le i<k$, writing $q=|\lambda|$ and $b_0=-b$, the maximum negative deviation is bounded by the larger of $aq+b_0q^4$ and $aq^4+b_0q^2$; the positive deviation by the larger of $aq^2+b_0q^4$ and $aq^4+b_0q$. For $r_i$, use a first power for a negative deviation and a square for a positive deviation, with coefficients $\alpha a$ and $|\beta|b_0$. For endpoint indices use the explicit $t$ formulas (and $r_0=H-2c_0$). The residual $r_k$ lies in $(.4493,.4502)$ or $(.4278,.4287)$ at the respective endpoints; both exceed $2u$. For the tighter bound on $K$, use $K=r_*-2(1-H+c_*)+(\alpha-2)at+(\beta-2)b$ before rounding. Positivity, the shorter-side choices and all strict cross-group comparisons persist by affineness throughout the closed height interval.
+
+For $H=.8$ one may append a full-height tile of width $.2$. Here
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{short side}&\text{range}&\text{short side}&\text{range}\\ \hline
+c_i,\ 0\le i\le k&(.009,.169)& F &(.396,.3972)\\
+K&(.196,.1972)& J&(.4065,.4075)\\
+\text{appended}&\{.2\}&r_i,\ i\le k-2&(.419,.472)\\
+u&(.21027,.21053)&I&(.3657,.3660)\\
+r_{k-1}&(.3718,.3730)&&
+\end{array}
+\]
+For these estimates $c_0\in(.1657,.1660)$, $c_k\in(.01027,.01053)$ and $r_k\in(.6171,.6177)$. Bound $c_i$ using the same split at $k/2$. For $1\le i\le k-2$, a negative power $\lambda^{k-i}$ is at worst $-q^3$ since $k-i\ge2$; positive powers in both terms of $r_i-r_*$ are at most $q^2$. Thus $.419<r_i<.472$; $r_0$ follows from the left boundary condition. The estimate for $r_{k-1}$ follows from $|\lambda|^{k-1}<.00123$. The remaining entries follow from the cap formulas. In both height regimes all displayed shorter sides are positive and less than $1/2$, and the ordinary and cap steps meet the positivity conditions of Section~\ref{sec:strip}.
+
+\section{All counts and all outer aspect ratios}
+For even counts at least ten use $H=6/5$; for odd counts at least eleven use $H=4/5$ and append the extra tile. The preceding bounds cover $k\ge8$. The remaining values are checked by solving the two boundary conditions over the rationals. For reproducibility, the following are integer $(W,H,\text{semiperimeter})$ triples, in increasing $k=2,\dots,7$:
+\[
+\begin{array}{c|rrr|rrr}
+k & \multicolumn{3}{c|}{\text{even}} & \multicolumn{3}{c}{\text{odd}}\\\hline
+2&620&474&395&959&316&395\\
+3&1994&1242&1035&991&276&345\\
+4&3100&1626&1355&4486&1084&1355\\
+5&6261&2838&2365&8872&1892&2365\\
+6&11173&4458&3715&15570&2972&3715\\
+7&81880&29178&24315&37536&6484&8105
+\end{array}
+\]
+Use Nandakumar's $48$ by $36$ layout for seven; append a $3$ by $36$ tile along the short side for eight. Use Jandhyala's $84$ by $84$ square for nine. Both base templates appear explicitly in the supplement.
+
+For the aspect statement, rotate so the desired ratio $A=W/H$ is at least one. On $H\in[1.19,1.24]$ formula~\eqref{width} gives $W=k(3-H)/5+E$ with $.78<E<.88$. In detail, set $S=(1-t)/(1-\lambda)\in(.722,.725)$ and use $\beta\lambda=\alpha$. Then
+\[
+ E=2r_*-c_*+a[1+\alpha S+2(\alpha-1)t]
+                +b[t-2+\alpha S+2\beta].
+\]
+The two brackets belong to $(1.445,1.450)$ and $(-4.793,-4.786)$ respectively, which gives the asserted bounds. For each $k\ge17$, continuity covers the interval between the aspect ratios at the two endpoint heights, with the smaller one at $1.24$. The interval for $k$ overlaps that for $k+1$, since
+\[
+ \frac{.362k+.78}{1.19}>\frac{.352(k+1)+.88}{1.24}
+ \qquad(k\ge17).
+\]
+The endpoints increase with $k$, since at either fixed endpoint height the width increments are at least $r_*-.10>0$. The first lower endpoint is below $28/5$, and the upper endpoints tend to infinity. Thus it remains to cover $[1,28/5]$.
+
+\section{An exact certificate for the bounded ratios}\label{sec:cover}
+The six templates used for this interval are listed below. The first two vary the ranked coordinates of the cited layouts, imposing semiperimeter $1$ on every tile and fixing the outer height at $H$. This is a linear system with a unique solution affine in $H$; the original layouts specify the ranks. The other four templates are the strip recurrence with fixed $k$.
+\begingroup\setlength{\arraycolsep}{2pt}
+\[\begin{array}{c|c|c|r}
+\text{layout}&H\text{ range}&W(H)&\text{excluded}\\\hline
+\text{Nandakumar 7}&(5/6,11/9)&(16-8H)/7&3\\
+\text{Jandhyala 9}&(6/7,9/5)&28/11-32H/33&9\\
+k=2&(17/22,9/7)&(280-130H)/79&11\\
+k=3&(29/37,5/4)&(862-386H)/207&17\\
+k=7&(196/251,34/27)&31895/4863-25865H/9726&40\\
+k=8&(317/406,165/131)&(182278-72804H)/25463&46
+\end{array}\]\endgroup
+For the rank templates check each coordinate gap at the two endpoints; for strips check the dimensions at the two endpoints. In each case they are nonnegative at both and positive at one, so they are strictly positive in the displayed open interval. The event construction then guarantees the strip layout. Every width is affine in $H$. For each pair, neither $w_i-w_j$ nor $w_i+w_j-1$ vanishes identically. Each can exclude at most one height. Map their roots, when in the open interval, to aspect ratios using $W(H)/H$.
+
+To check coverage, collect $1$, $28/5$, and every template interval endpoint and excluded ratio in $[1,28/5]$. Sort the distinct values. At each listed value and each midpoint of consecutive values, require a template whose open interval contains that ratio and whose exclusion set omits it. Between successive listed values, each template is valid throughout the open subinterval or fails throughout it. Exact rational arithmetic gives $251$ endpoint and midpoint tests, all covered; the supplement derives the breakpoints from the six templates rather than accepting a precomputed exception list.
+
+Finally, every template has $W(H)=L+MH$ with $L>0$. For the long strips this follows also from the different ratios at the two endpoint heights and their order. A rational target ratio therefore gives rational $H=L/(A-M)$. Coordinates are then rational because the construction is affine over $\mathbb Q$. Scaling to the desired rational outer height preserves rationality. This completes the proof of Theorem~\ref{main}.
+
+\section{The cost of a long aspect ratio}
+The minimum number of pieces for prescribed aspect ratio $A\ge1$ has order $A$. The upper bound follows from the overlapping strip intervals whose endpoints grow linearly in $k$, and the six bounded-ratio templates. For the lower bound normalize the semiperimeter. At the first height where any bottom-starting tile ends, exactly one ends: two with that height would be congruent. This height is strictly interior, since otherwise all bottom tiles would span the full height and have the same width. Only the span of the ending tile is free, so it must be covered immediately above by at least two newly starting tiles; a single replacement of the same width would be congruent. Each replacement has width $\ge 1-H$ while the tile it replaces has width $<1$, hence $H>1/2$. Bottom tiles have width $<1$, so there are more than $W=AH>A/2$ of them. The replacements are additional tiles, proving the claimed order and the bound $N>A/2+2$.
+
+\section*{Reproducibility}
+The companion script uses exact rational arithmetic for the six-template cover and the short strip instances. As an independent cross-check of the counting argument for $N\le6$, it uses rank compression and a first-empty-cell enumeration as in Jandhyala's Program B~\cite[Section 3]{J}, over all grids with $w+h\le N+1$, finding $2,6,25,132,834$ candidates at $N=2,3,4,5,6$. It eliminates each through inconsistency, a forced nonpositive coordinate gap, or forced congruence. The Lean companion checks the final width comparison and explicit integer tiling certificates, not the full affine cover or the analytic interval bounds.
+
+\section*{AI Usage Declaration}
+GPT-6.3 Astra (OpenAI) assisted with literature exploration and proof development. AI tools also assisted with drafting, the Lean companion, and reproducibility checks. The roles of analytic proof, exact computation, and Lean are distinguished above.
+
+\begin{thebibliography}{9}
+\bibitem{J} V.~Jandhyala, \emph{Nine rectangles of equal perimeter, no two alike, in a square}, preprint, 8 October 2026.
+\href{https://github.com/jvvk/mathematics/blob/main/equal-perimeter-rectangles/paper/note.pdf}{Preprint} and \href{https://vamshij.com/research/equal-perimeter-rectangles/}{data}.
+\bibitem{N13} R.~Nandakumar, \emph{A set of questions in combinatorial and metric geometry}, 2013.
+\href{https://arxiv.org/abs/1307.3472}{arXiv:1307.3472}.
+\bibitem{N23} R.~Nandakumar, \emph{Which rectangles can be cut into finitely many rectangles all with same perimeter and different areas?}, MathOverflow, 12 August 2023.
+\href{https://mathoverflow.net/questions/452591}{Question 452591}.
+\bibitem{Resta} G.~Resta (vanvera), Question on equal-perimeter square tilings, alt.math.recreational, November 2006.
+\href{https://groups.google.com/g/alt.math.recreational/c/I9ckSpjGHso}{Original discussion}.
+\end{thebibliography}
+\end{document}
